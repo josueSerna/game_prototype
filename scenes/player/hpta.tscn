@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cow44kuxl6jxg"]
+
+[ext_resource type="PackedScene" uid="uid://b2sx8k7oeqf6o" path="res://scenes/player/mesh_instance_2d.tscn" id="1_tqfa1"]
+[ext_resource type="PackedScene" uid="uid://ct3hq1e41drk0" path="res://scenes/player/player.tscn" id="2_bad3h"]
+
+[node name="StaticBody2D" unique_id=1914079540 instance=ExtResource("1_tqfa1")]
+
+[node name="CharacterBody2D" parent="." index="1" unique_id=51557177 instance=ExtResource("2_bad3h")]
+position = Vector2(134, -204)

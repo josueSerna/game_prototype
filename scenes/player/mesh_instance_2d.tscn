@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b2sx8k7oeqf6o"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qdcxw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdcxw"]
+size = Vector2(0.9986996, 0.99259245)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a5mlk"]
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1914079540]
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_qdcxw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1852547439]
+position = Vector2(576, 33.500004)
+scale = Vector2(1153.5, 67.5)
+shape = SubResource("RectangleShape2D_qdcxw")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1542220867]
+position = Vector2(576.25, 33.25)
+scale = Vector2(1153.5, 67.5)
+mesh = SubResource("BoxMesh_a5mlk")

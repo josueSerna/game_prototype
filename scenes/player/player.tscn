@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ct3hq1e41drk0"]
+
+[ext_resource type="Script" uid="uid://c15jga1mrlrr1" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://rplyf25wox34" path="res://assets/player/limbochango.png" id="2_gmlin"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qdcxw"]
+radius = 68.0
+height = 330.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=51557177]
+collision_layer = 2
+script = ExtResource("1_dovo2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1157335528]
+texture = ExtResource("2_gmlin")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=700837894]
+position = Vector2(-4, 14)
+shape = SubResource("CapsuleShape2D_qdcxw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1925586023]
