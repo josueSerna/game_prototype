@@ -1,10 +1,10 @@
 extends CharacterBody2D
 
-@onready var animated_sprites: AnimatedSprite2D = $AnimatedSprite2D
-
 const SPEED = 300.0
 const DECELERATION = 15.0
 const JUMP_VELOCITY = -400.0
+
+@onready var animated_sprites: AnimatedSprite2D = $AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
 	move(delta)
@@ -30,8 +30,12 @@ func animated_move() -> void:
 		animated_sprites.flip_h = velocity.x < 0
 
 	if !is_on_floor():
-		if animated_sprites.animation != "jump":
-			animated_sprites.play("jump")
+		if velocity.y >= 0:
+			if animated_sprites.animation != "curb":
+				animated_sprites.play("curb")
+		else:
+			if animated_sprites.animation != "jump":
+				animated_sprites.play("jump")
 		return
 
 	if Input.get_axis("move_left", "move_right") == 0 and abs(velocity.x) > 20:
