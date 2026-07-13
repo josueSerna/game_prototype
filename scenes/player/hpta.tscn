@@ -6,4 +6,4 @@
 [node name="StaticBody2D" unique_id=1914079540 instance=ExtResource("1_tqfa1")]
 
 [node name="CharacterBody2D" parent="." index="1" unique_id=51557177 instance=ExtResource("2_bad3h")]
-position = Vector2(134, -204)
+position = Vector2(134, -11)

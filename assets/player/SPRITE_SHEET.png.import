@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rplyf25wox34"
-path="res://.godot/imported/limbochango.png-95e0ed5514dcf1b22c9860524c7e7899.ctex"
+uid="uid://dg2cp8kirnvei"
+path="res://.godot/imported/SPRITE_SHEET.png-d8b8ee7edd8318210ed20bd37f42efb9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/limbochango.png"
-dest_files=["res://.godot/imported/limbochango.png-95e0ed5514dcf1b22c9860524c7e7899.ctex"]
+source_file="res://assets/player/SPRITE_SHEET.png"
+dest_files=["res://.godot/imported/SPRITE_SHEET.png-d8b8ee7edd8318210ed20bd37f42efb9.ctex"]
 
 [params]
 
