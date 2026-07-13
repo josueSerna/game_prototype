@@ -1,7 +1,13 @@
 [gd_scene format=3 uid="uid://ct3hq1e41drk0"]
 
 [ext_resource type="Script" uid="uid://c15jga1mrlrr1" path="res://scripts/player/player.gd" id="1_dovo2"]
-[ext_resource type="Texture2D" uid="uid://dg2cp8kirnvei" path="res://assets/player/SPRITE_SHEET.png" id="2_dovo2"]
+[ext_resource type="Texture2D" uid="uid://dg2cp8kirnvei" path="res://assets/player/sprites/SPRITE_SHEET.png" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://cqq8fs7jxyjxp" path="res://scripts/player/camera/camera_bounce.gd" id="3_qek5x"]
+[ext_resource type="Script" uid="uid://dbr5v7n0awxq" path="res://scripts/player/states/player_idle.gd" id="4_0owmy"]
+[ext_resource type="Script" uid="uid://bdapv7gncblbc" path="res://state_machine/base/state_machine.gd" id="4_p47bc"]
+[ext_resource type="Script" uid="uid://vyhb642124tm" path="res://scripts/player/states/player_run.gd" id="5_qek5x"]
+[ext_resource type="Script" uid="uid://bes0or8vcqejc" path="res://scripts/player/states/player_jump.gd" id="6_5gtgg"]
+[ext_resource type="Script" uid="uid://2rso2noj1rla" path="res://scripts/player/states/player_fall.gd" id="7_h17s1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_myrg7"]
 atlas = ExtResource("2_dovo2")
@@ -102,20 +108,20 @@ region = Rect2(224, 36, 32, 28)
 [sub_resource type="SpriteFrames" id="SpriteFrames_htemk"]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 0.6,
 "texture": SubResource("AtlasTexture_myrg7")
 }, {
-"duration": 1.0,
+"duration": 0.6,
 "texture": SubResource("AtlasTexture_kvlxm")
 }, {
-"duration": 1.0,
+"duration": 0.6,
 "texture": SubResource("AtlasTexture_uf5tr")
 }, {
-"duration": 1.0,
+"duration": 0.6,
 "texture": SubResource("AtlasTexture_lgqa7")
 }],
 "loop": 1,
-"name": &"curb",
+"name": &"fall",
 "speed": 5.0
 }, {
 "frames": [{
@@ -204,12 +210,31 @@ script = ExtResource("1_dovo2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=786203239]
 sprite_frames = SubResource("SpriteFrames_htemk")
-animation = &"curb"
-frame_progress = 0.921041
+animation = &"fall"
+frame_progress = 0.96467113
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=700837894]
 position = Vector2(1, 1)
 shape = SubResource("CapsuleShape2D_qdcxw")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1925586023]
+[node name="CameraBounce" type="Node2D" parent="." unique_id=502019947]
+script = ExtResource("3_qek5x")
+
+[node name="Camera2D" type="Camera2D" parent="CameraBounce" unique_id=1925586023]
 zoom = Vector2(3.5, 3.5)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1197085745]
+script = ExtResource("4_p47bc")
+initial_state = "PlayerIdle"
+
+[node name="PlayerIdle" type="Node" parent="StateMachine" unique_id=600781461]
+script = ExtResource("4_0owmy")
+
+[node name="PlayerRun" type="Node" parent="StateMachine" unique_id=934666463]
+script = ExtResource("5_qek5x")
+
+[node name="PlayerJump" type="Node" parent="StateMachine" unique_id=1273719470]
+script = ExtResource("6_5gtgg")
+
+[node name="PlayerFall" type="Node" parent="StateMachine" unique_id=1419819122]
+script = ExtResource("7_h17s1")
