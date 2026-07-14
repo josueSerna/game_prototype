@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://vyhb642124tm" path="res://scripts/player/states/player_run.gd" id="5_qek5x"]
 [ext_resource type="Script" uid="uid://bes0or8vcqejc" path="res://scripts/player/states/player_jump.gd" id="6_5gtgg"]
 [ext_resource type="Script" uid="uid://2rso2noj1rla" path="res://scripts/player/states/player_fall.gd" id="7_h17s1"]
+[ext_resource type="Script" uid="uid://c6v6frjfegwag" path="res://scripts/player/states/player_wall_slide.gd" id="9_5gtgg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_myrg7"]
 atlas = ExtResource("2_dovo2")
@@ -201,7 +202,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qdcxw"]
-radius = 8.0
+radius = 5.0
 height = 16.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=51557177]
@@ -214,8 +215,18 @@ animation = &"fall"
 frame_progress = 0.96467113
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=700837894]
-position = Vector2(1, 1)
+position = Vector2(2, 0)
 shape = SubResource("CapsuleShape2D_qdcxw")
+
+[node name="WallCheckLeft" type="RayCast2D" parent="." unique_id=1156761303]
+position = Vector2(2, 0)
+target_position = Vector2(-6, 0)
+hit_from_inside = true
+
+[node name="WallCheckRight" type="RayCast2D" parent="." unique_id=1964456972]
+position = Vector2(2, 0)
+target_position = Vector2(6, 0)
+hit_from_inside = true
 
 [node name="CameraBounce" type="Node2D" parent="." unique_id=502019947]
 script = ExtResource("3_qek5x")
@@ -238,3 +249,6 @@ script = ExtResource("6_5gtgg")
 
 [node name="PlayerFall" type="Node" parent="StateMachine" unique_id=1419819122]
 script = ExtResource("7_h17s1")
+
+[node name="PlayerWallSlide" type="Node" parent="StateMachine" unique_id=123215262]
+script = ExtResource("9_5gtgg")

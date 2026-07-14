@@ -11,6 +11,7 @@ func physics_update(_delta: float) -> void:
 		else:
 			change_state("PlayerFall")
 		return
+
 	var direction := Input.get_axis("move_left", "move_right")
 
 	if direction == 0:

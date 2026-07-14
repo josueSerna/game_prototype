@@ -24,7 +24,7 @@ func physics_update(_delta: float) -> void:
 		change_state("PlayerJump")
 		return
 
-	actor.velocity.x = move_toward(actor.velocity.x, 0, actor.DECELERATION)
+	actor.velocity.x = 0
 
 func update(_delta: float) -> void:
 	actor.animated_sprites.flip_h = actor.velocity.x < 0 if actor.velocity.x != 0 else actor.animated_sprites.flip_h
